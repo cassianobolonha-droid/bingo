@@ -562,15 +562,16 @@
       border: 1px solid #000; text-align: center; font-size: 13pt;
       font-weight: 700; padding: 1.5mm 0; width: 20%;
     }
-   .cp td.lv {
-  background: #fff; padding: 0; vertical-align: middle; text-align: center;
-  overflow: hidden;
-}
-.cp td.lv img {
-    display: block; margin: 0 auto; max-width: 96%; max-height: 20mm;
-    width: auto; height: auto; object-fit: contain;
-    transform: scale(1.55); transform-origin: center center;
-}
+      .cp td.lv {
+      background: #fff; padding: .6mm; vertical-align: middle; text-align: center;
+      overflow: hidden; line-height: 0;
+    }
+    .cp td.lv img {
+      display: block; margin: 0 auto;
+      width: auto; height: auto;
+      max-width: 100%; max-height: 100%;
+      object-fit: contain; object-position: center center;
+    }
     .cp .pe {
       font-size: 6.5pt; text-align: center; margin-top: 1.5mm;
       letter-spacing: .09em; font-weight: 700;
