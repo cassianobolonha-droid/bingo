@@ -1673,6 +1673,13 @@ function gerarCartelasAcao() {
   }
   atualizarInfoCart();
   renderModbar();
+   var lote = cartelas.map(function (c) { return { codigo: c.codigo, nums: c.nums }; });
+  qrReq({ acao: 'publicar', cartelas: lote }).then(function (d) {
+    var rr = document.getElementById('resCart');
+    if (rr && d && d.ok) {
+      rr.innerHTML += '<small>Já enviadas para a planilha: ' + d.publicadas + ' cartelas.</small>';
+    }
+  }).catch(function () {});
 }
 function atualizarInfoCart() {
   var el = document.getElementById('infoCart');
