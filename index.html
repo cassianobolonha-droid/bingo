@@ -2827,6 +2827,98 @@ function htmlProjecao() {
     + '<div class="g2" id="gmod"></div></div></div>'
     + '<div class="dica">G grade · F modalidades · A falta uma</div>'
     + '<script>' + js + fecha
+   <style>
+#btnDes{position:fixed;right:18px;bottom:18px;z-index:9998;padding:12px 18px;border-radius:999px;border:2px solid #facc15;background:#0b1b3a;color:#facc15;font:700 14px sans-serif;cursor:pointer}
+#btnDes:hover{background:#facc15;color:#0b1b3a}
+#modDes{display:none;position:fixed;inset:0;z-index:9999;background:rgba(2,8,23,.85);align-items:center;justify-content:center;padding:16px}
+#modDes.aberto{display:flex}
+#modDes .caixa{background:#0b1b3a;border:1px solid #2a4a7a;border-radius:16px;width:100%;max-width:520px;padding:22px;color:#fff;font:15px/1.5 sans-serif;max-height:92vh;overflow:auto}
+#modDes h3{margin:0 0 6px;font-size:20px;color:#facc15}
+#modDes .dica{margin:0 0 12px;color:#9fb4d0;font-size:13px}
+#modDes label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:#9fb4d0;margin:10px 0 4px}
+#modDes textarea{width:100%;height:110px;background:#071429;color:#fff;border:1px solid #2a4a7a;border-radius:10px;padding:10px;font:15px sans-serif;resize:vertical}
+#modDes .acoes{display:flex;gap:10px;margin-top:14px}
+#modDes button{flex:1;padding:12px;border-radius:10px;border:0;font:700 14px sans-serif;cursor:pointer}
+#modDes .b1{background:#22c55e;color:#04210f}
+#modDes .b2{background:#1e3357;color:#cfe0ff}
+#resDes{margin-top:14px}
+#resDes .linha{display:flex;justify-content:space-between;padding:10px 12px;border-radius:10px;background:#071429;margin-bottom:8px;font-size:16px}
+#resDes .linha.win{border:2px solid #facc15;background:#2a2200;font-weight:700}
+#resDes .bola{font-weight:800;font-size:20px;color:#facc15}
+#resDes .campeao{margin-top:8px;padding:12px;border-radius:10px;background:#facc15;color:#0b1b3a;font-weight:800;text-align:center}
+</style>
+
+<button id="btnDes" type="button">🏆 DESEMPATE</button>
+
+<div id="modDes">
+  <div class="caixa">
+    <h3>Desempate — pedra maior</h3>
+    <p class="dica">Digite um nome por linha. Cada jogador recebe uma bola nova (sem repetir as já sorteadas). Ganha a maior.</p>
+    <label>Participantes</label>
+    <textarea id="desNomes" placeholder="Ana&#10;Maria&#10;João"></textarea>
+    <div class="acoes">
+      <button class="b1" id="desSortear">SORTEAR AS PEDRAS</button>
+      <button class="b2" id="desFechar">Fechar</button>
+    </div>
+    <div id="resDes"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var CHAVE = 'bingo_desempate_v1', MAX = 75;
+  function letra(n){ return n<=15?'B':n<=30?'I':n<=45?'N':n<=60?'G':'O'; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+  function bolasDoJogo(){
+    if (typeof sorteadas !== 'undefined' && Array.isArray(sorteadas)) return sorteadas;
+    if (typeof bolasSorteadas !== 'undefined' && Array.isArray(bolasSorteadas)) return bolasSorteadas;
+    if (typeof sorteados !== 'undefined' && Array.isArray(sorteados)) return sorteados;
+    return [];
+  }
+  function estado(){ try { return JSON.parse(localStorage.getItem(CHAVE)) || {}; } catch(e){ return {}; } }
+  function gravar(e){ try { localStorage.setItem(CHAVE, JSON.stringify(e)); } catch(x){} }
+  function sortear(){
+    var nomes = (document.getElementById('desNomes').value || '').split('\n')
+      .map(function(s){ return s.trim(); }).filter(Boolean)
+      .filter(function(n,i,a){ return a.indexOf(n) === i; });
+    if (nomes.length < 2) { alert('Informe pelo menos 2 participantes (um por linha).'); return; }
+    var usados = {}, e = estado();
+    bolasDoJogo().forEach(function(n){ usados[parseInt(n,10)] = 1; });
+    (e.usadasDes || []).forEach(function(n){ usados[parseInt(n,10)] = 1; });
+    var pool = [];
+    for (var n = 1; n <= MAX; n++) if (!usados[n]) pool.push(n);
+    if (pool.length < nomes.length) { alert('Não há bolas livres suficientes.'); return; }
+    var res = [];
+    nomes.forEach(function(nome){
+      var i = Math.floor(Math.random() * pool.length);
+      res.push({ nome: nome, numero: pool.splice(i, 1)[0] });
+    });
+    e.usadasDes = (e.usadasDes || []).concat(res.map(function(r){ return r.numero; }));
+    e.ultimo = { quando: new Date().toISOString(), res: res };
+    gravar(e); mostrar(res);
+  }
+  function mostrar(res){
+    var max = Math.max.apply(null, res.map(function(r){ return r.numero; }));
+    var venc = res.filter(function(r){ return r.numero === max; });
+    var h = res.map(function(r){
+      return '<div class="linha' + (r.numero === max ? ' win' : '') + '"><span>' + esc(r.nome) +
+             '</span><span class="bola">' + letra(r.numero) + ' ' + r.numero + '</span></div>';
+    }).join('');
+    h += venc.length === 1
+      ? '<div class="campeao">MAIOR PEDRA: ' + esc(venc[0].nome) + ' — ' + venc[0].numero + '</div>'
+      : '<div class="campeao">Empate de novo — sorteie outra vez</div>';
+    document.getElementById('resDes').innerHTML = h;
+  }
+  document.getElementById('btnDes').onclick = function(){
+    document.getElementById('modDes').classList.add('aberto');
+    var e = estado(); if (e.ultimo && e.ultimo.res) mostrar(e.ultimo.res);
+  };
+  document.getElementById('desFechar').onclick = function(){
+    document.getElementById('modDes').classList.remove('aberto');
+  };
+  document.getElementById('desSortear').onclick = sortear;
+})();
+</script>
     + '</body></html>';
 }
 function abrirProjecao() {
