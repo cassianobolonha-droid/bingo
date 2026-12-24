@@ -729,7 +729,7 @@
 <div id="printArea"></div>
 <script>
 /* =====================================================================
-   BINGO DO CEMTEC — v9
+   BINGO DE NATAL 2026 — v9
    - Narração anônima: nunca nome, nunca número de cartela
    - Alerta de "falta" só com a contagem, sem listar pedras
    - Fila de voz única: a pedra sorteada nunca é interrompida
@@ -1708,7 +1708,7 @@ function cartelaHtml(c) {
     }
     h += '</tr>';
   }
-  return h + '</tbody></table><div class="pe">BINGO DO CEMTEC · CÓDIGO ' + c.codigo + '</div></div>';
+  return h + '</tbody></table><div class="pe">BINGO CEMTEC · CÓDIGO ' + c.codigo + '</div></div>';
 }
 function imprimirCartelas() {
   var area = document.getElementById('printArea');
@@ -1904,7 +1904,7 @@ function abrirJogador(c) {
   var marcado = {};
   try { marcado = JSON.parse(localStorage.getItem(MK) || '{}'); } catch (e) { marcado = {}; }
   var h = '<div class="logoTop">' + logoImg() + '</div>' +
-    '<div class="tt">BINGO DO CEMTEC</div>' +
+    '<div class="tt">BINGO DE NATAL 2026</div>' +
     '<div class="sub">Cartela ' + c.codigo + '</div>' +
     '<table class="cvGrid"><thead><tr>' +
     '<th>B</th><th>I</th><th>N</th><th>G</th><th>O</th>' +
@@ -2276,7 +2276,7 @@ function exportarBackup() {
     return;
   }
   var pacote = {
-    app: 'Bingo do CEMTEC',
+    app: 'Bingo do NATAL2026',
     versao: 9,
     geradoEm: new Date().toISOString(),
     estado: {
@@ -2770,7 +2770,7 @@ function htmlProjecao() {
     + '<title>BINGO DE NATAL 2026 — Projeção</title>'
     + '<style>' + css + '</style></head><body>'
     + '<div class="cont" id="cont">0 / 75</div>'
-    + '<div class="topo">BINGO DO CEMTEC</div>'
+    + '<div class="topo">BINGO DO NATAL 2026</div>'
     + '<div class="modfaixa" id="modfaixa"></div>'
     + '<div class="bola" id="bola"><div class="br"></div>'
     + '<div class="let" id="let"></div>'
