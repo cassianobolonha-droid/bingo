@@ -3258,6 +3258,41 @@ if (document.readyState === 'loading') {
 } else {
   setTimeout(qrInjetarBotao, 60);
 }
+ /* ===== APAGAR CARTELAS DA BASE DO QR ===== */
+function apagarNoQR() {
+  qrModal('Apagar base do QR',
+    '<p>Isso apaga <b>todas as cartelas</b> da planilha e abre uma rodada nova.</p>' +
+    '<p style="color:#8fa2c7;font-size:13px;margin-top:8px">Depois você precisa <b>gerar</b> e <b>publicar</b> de novo — os celulares voltam a receber cartelas novas a partir da 001.</p>',
+    [
+      { r:'Cancelar', a: qrBox },
+      { r:'Apagar', p:1, a:function () {
+          qrMsg('Apagando...');
+          qrReq({ acao:'zerar' }).then(function (d) {
+            if (d && d.ok) qrMsg(d.zeradas + ' cartelas apagadas. Rodada ' + d.rodada + '.', 1);
+            else qrMsg('Falha: ' + ((d && d.erro) || '?'), 0, 1);
+          }).catch(function () { qrMsg('Sem conexão com o servidor.', 0, 1); });
+        } }
+    ]);
+}
+(function () {
+  function inj() {
+    var bar = document.getElementById('qrBar');
+    if (!bar) { setTimeout(inj, 250); return; }
+    if (document.getElementById('btnQRApagar')) return;
+    var b = document.createElement('button');
+    b.id = 'btnQRApagar';
+    b.textContent = 'APAGAR QR';
+    b.className = 'btn';
+    b.style.cssText = 'flex:0 0 130px;width:130px;height:40px;border:1px solid #ff5b5b;color:#ff8585;font-size:10px;font-weight:800;background:transparent';
+    b.onclick = apagarNoQR;
+    bar.appendChild(b);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(inj, 250); });
+  } else {
+    setTimeout(inj, 250);
+  }
+})();
 /* ========== FIM DO MÓDULO QR NA PROJEÇÃO ========== */
 </script>
 </body>
