@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BINGO DE NATAL 2026/title>
+<title>BINGO DE NATAL 2026</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
@@ -627,7 +627,7 @@
 <body>
 <header>
   <div class="brand" id="brandBox"></div>
-  <div class="titulo">BINGO DO <span>CEMTEC</span></div>
+  <div class="titulo">BINGO DE <span>NATAL 2026</span></div>
   <div class="spacer"></div>
   <div class="pill" id="contador">0 / 75</div>
   <select id="selVoz" title="Voz da narração"></select>
@@ -729,7 +729,7 @@
 <div id="printArea"></div>
 <script>
 /* =====================================================================
-   BINGO DO CEMTEC — v9
+   BINGO DE NATAL 2026 — v9
    - Narração anônima: nunca nome, nunca número de cartela
    - Alerta de "falta" só com a contagem, sem listar pedras
    - Fila de voz única: a pedra sorteada nunca é interrompida
@@ -1708,7 +1708,7 @@ function cartelaHtml(c) {
     }
     h += '</tr>';
   }
-  return h + '</tbody></table><div class="pe">BINGO DO CEMTEC · CÓDIGO ' + c.codigo + '</div></div>';
+  return h + '</tbody></table><div class="pe">BINGO DE NATAL 2026· CÓDIGO ' + c.codigo + '</div></div>';
 }
 function imprimirCartelas() {
   var area = document.getElementById('printArea');
@@ -1904,7 +1904,7 @@ function abrirJogador(c) {
   var marcado = {};
   try { marcado = JSON.parse(localStorage.getItem(MK) || '{}'); } catch (e) { marcado = {}; }
   var h = '<div class="logoTop">' + logoImg() + '</div>' +
-    '<div class="tt">BINGO DO CEMTEC</div>' +
+    '<div class="tt">BINGO DE NATAL 2026/div>' +
     '<div class="sub">Cartela ' + c.codigo + '</div>' +
     '<table class="cvGrid"><thead><tr>' +
     '<th>B</th><th>I</th><th>N</th><th>G</th><th>O</th>' +
@@ -2276,7 +2276,7 @@ function exportarBackup() {
     return;
   }
   var pacote = {
-    app: 'Bingo do CEMTEC',
+    app: 'Bingo de Natal 2026',
     versao: 9,
     geradoEm: new Date().toISOString(),
     estado: {
@@ -2767,10 +2767,10 @@ function htmlProjecao() {
     + '  if(ev.data&&ev.data.tipo==="estado"){aplicar(ev.data.dados);}'
     + '});';
   return '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8">'
-    + '<title>BINGO CEMTEC — Projeção</title>'
+    + '<title>BINGO DE NATAL 2026 — Projeção</title>'
     + '<style>' + css + '</style></head><body>'
     + '<div class="cont" id="cont">0 / 75</div>'
-    + '<div class="topo">BINGO DO CEMTEC</div>'
+    + '<div class="topo">BINGO DE NATAL 2026</div>'
     + '<div class="modfaixa" id="modfaixa"></div>'
     + '<div class="bola" id="bola"><div class="br"></div>'
     + '<div class="let" id="let"></div>'
@@ -3165,7 +3165,7 @@ function qrPintar() {
   d.innerHTML =
     '<div style="font-size:clamp(22px,3.4vw,54px);font-weight:900;' +
       'letter-spacing:.06em;color:#fff">BINGO DO ' +
-      '<span style="color:#1BA7EC">CEMTEC</span></div>' +
+      '<span style="color:#1BA7EC">NATAL 2026</span></div>' +
     '<div style="font-size:clamp(14px,1.7vw,26px);color:#ffd84d;font-weight:800">' +
       'Aponte a câmera e receba sua cartela</div>' +
     '<div style="background:#fff;border-radius:18px;padding:2vh;' +
